@@ -45,6 +45,32 @@ main:
     mov [saved_qword],  r8
     mov [saved_first],  r9
     mov [saved_second], r10
+    ; addition: 125 + 8 = 133
+    mov rax, [first_number]
+    add rax, [second_number]
+    mov [res_add], rax
 
+    ; subtraction: 125 - 8 = 117
+    mov rax, [first_number]
+    sub rax, [second_number]
+    mov [res_sub], rax
+    
+    ; multiplication: 125 * 8 = 1000
+    mov  rax, [first_number]
+    imul rax, [second_number]
+    mov  [res_mul], rax
+    
+    ; unsigned division: 125 / 8 -> 15, rem 5
+    xor rdx, rdx
+    mov rax, [first_number]
+    mov rcx, [second_number]
+    div rcx
+    mov [res_quot], rax
+    mov [res_rem],  rdx
+
+    ; signed addition: -37 + 8 = -29
+    mov rax, [signed_number]
+    add rax, [second_number]
+    mov [res_signed], rax
     xor rax, rax
     ret
