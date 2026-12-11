@@ -30,5 +30,21 @@ section .text
     global main
 
 main:
+    ; load variables into registers
+    movzx rax, byte [byte_value]
+    movzx rcx, word [word_value]
+    mov   edx, dword [dword_value]
+    mov   r8,  qword [qword_value]
+    mov   r9,  qword [first_number]
+    mov   r10, qword [second_number]
+
+    ; store register values in .bss
+    mov [saved_byte],   rax
+    mov [saved_word],   rcx
+    mov [saved_dword],  rdx
+    mov [saved_qword],  r8
+    mov [saved_first],  r9
+    mov [saved_second], r10
+
     xor rax, rax
     ret
