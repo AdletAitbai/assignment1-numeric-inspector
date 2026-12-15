@@ -84,3 +84,4 @@ Implemented features:
 ## F. Reflection
 In this work, I learned the basics of assembly programming. Now I understand how the CPU works with numbers. Instructions take data from memory, put it in registers, do math, and save the result back to memory. The SASM debuger also helped me see how little-endian works.
 However, some parts were really hard for me. I had to remember to make `rdx` zero before `div`, use `movzx` for small numbers, and pick the right types in SASM. Assembly is very different from high-level languages. In high-level languages, math takes one short line. In assembly, I must write every small step by hand and use registers.
+
